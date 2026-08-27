@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14171f;
+  --color-ink-soft: #565d6d;
+  --color-ink-faint: #8a90a0;
+  --color-canvas: #f4f5f9;
+  --color-surface: #ffffff;
+  --color-border: #e6e8f0;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: #e8effe;
+  --color-success: #059669;
+  --color-success-soft: #e1f5ee;
+  --color-warning: #d97706;
+  --color-warning-soft: #fdf0dc;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fbe6e6;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-white font-semibold px-5 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-sm;
+  }
+  .btn-secondary {
+    @apply bg-surface hover:bg-canvas text-ink border border-border font-medium px-5 py-2.5 rounded-xl transition-colors cursor-pointer text-sm;
+  }
+  .btn-danger {
+    @apply bg-danger hover:bg-danger/90 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-sm;
+  }
+  .input-field {
+    @apply w-full border border-border rounded-xl px-4 py-2.5 text-ink bg-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-shadow text-sm;
+  }
+  .field-label {
+    @apply text-sm font-medium text-ink-soft mt-4 mb-1.5 block;
+  }
+  .card {
+    @apply bg-surface rounded-2xl border border-border shadow-[0_1px_2px_rgba(20,23,31,0.04),0_8px_24px_rgba(20,23,31,0.04)];
+  }
+  .badge-public {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full tracking-wide uppercase bg-success-soft text-success;
+  }
+  .badge-private {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full tracking-wide uppercase bg-danger-soft text-danger;
+  }
+  .status-going {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full tracking-wide uppercase bg-success-soft text-success;
+  }
+  .status-maybe {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full tracking-wide uppercase bg-warning-soft text-warning;
+  }
+  .status-not_going {
+    @apply text-[11px] font-semibold px-2.5 py-1 rounded-full tracking-wide uppercase bg-danger-soft text-danger;
+  }
+}
+
+/* Signature element: date chip on event cards */
+.date-chip {
+  @apply flex flex-col items-center justify-center rounded-xl w-14 h-14 shrink-0 bg-primary-soft text-primary;
+}
